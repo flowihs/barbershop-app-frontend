@@ -12,9 +12,6 @@
 
   .header {
     padding-inline: 1rem;
-    border-color: #33383d;
-    border-bottom-style: solid;
-    border-bottom-width: 1px;
     justify-content: space-between;
     align-items: center;
     padding-top: 1rem;
@@ -28,8 +25,18 @@
     display: flex;
   }
 
+  .appName {
+    color: var(--color-text-primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
   .backLink {
     color: var(--color-text-primary);
+    cursor: pointer;
+    padding: 0.5rem;
+    margin: -0.5rem;
   }
 
   .title {
@@ -47,6 +54,9 @@
 
   .actionButton {
     color: var(--color-text-secondary);
+    cursor: pointer;
+    padding: 0.5rem;
+    margin: -0.5rem;
   }
 
   .actionIcon {

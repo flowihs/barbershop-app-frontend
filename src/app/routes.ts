@@ -8,6 +8,8 @@ import ServiceDetailPage from '../pages/provisions/ServiceDetailPage';
 import BarberServicesPage from '../pages/barber/services/BarberServicesPage';
 import CreateService from '../pages/barber/services/create/CreateService';
 import NotFoundPage from '../pages/not-found/NotFoundPage';
+import NotificationsPage from '../pages/notifications/NotificationsPage';
+import SettingsPage from '../pages/settings/SettingsPage';
 
 export const router = createBrowserRouter([
   {
@@ -25,6 +27,14 @@ export const router = createBrowserRouter([
       {
         path: 'profile',
         Component: ProfilePage,
+      },
+      {
+        path: 'notifications',
+        Component: NotificationsPage,
+      },
+      {
+        path: 'settings',
+        Component: SettingsPage,
       },
       {
         path: 'provisions/:id',

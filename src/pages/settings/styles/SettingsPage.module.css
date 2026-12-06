@@ -1,0 +1,12 @@
+.page {
+  display: grid;
+  min-height: calc(var(--app-viewport-height) - 150px);
+  place-items: center;
+  padding: 2rem 1.25rem;
+  background: var(--color-bg-primary);
+}
+
+.message {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}
