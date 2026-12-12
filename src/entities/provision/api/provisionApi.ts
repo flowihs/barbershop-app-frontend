@@ -3,10 +3,6 @@ import { api } from "../../../shared/api/apiClient";
 import type { Category, ProvisionResponse, CreateProvisionRequest, PageResponse } from "../model/types";
 import { mockApi, useApiMocks } from '@/shared/api/mockApi';
 
-export interface PageResponse<T> {
-    content: T[];
-}
-
 export const provisionService = {
   getAll: () => useApiMocks ? Promise.resolve(mockApi.provisions()) : api.get<PageResponse<ProvisionResponse>>('/api/provisions').then((res) => res.data.content),
   getById: (id: number) => useApiMocks ? Promise.resolve(mockApi.provision(id)) : api.get<ProvisionResponse>(`/api/provisions/${id}`).then((res) => res.data),
