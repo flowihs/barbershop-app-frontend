@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import styles from './styles/BarberSchedule.module.css';
-import { MonthCalendar, MonthSwitcher } from '../../shared/ui/Calendar';
+import { MonthCalendar, MonthSwitcher, type MonthCalendarHandle } from '../../shared/ui/Calendar';
 import { BarberAppointmentCard, type AppointmentStatus } from '../../entities/appointment';
 
 const today = new Date();
@@ -62,24 +62,24 @@ function BarberSchedule() {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [selectedDate, setSelectedDate] = useState(new Date());
 
-  const shiftMonth = (delta: number) => {
-    setCurrentMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + delta, 1));
-  };
+  const calendarRef = useRef<MonthCalendarHandle>(null);
 
   return (
     <div className={styles.schedule}>
       <MonthSwitcher
         month={currentMonth}
-        onPrev={() => shiftMonth(-1)}
-        onNext={() => shiftMonth(1)}
+        onPrev={() => calendarRef.current?.goToMonth(-1)}
+        onNext={() => calendarRef.current?.goToMonth(1)}
       />
 
       <MonthCalendar
+        ref={calendarRef}
         month={currentMonth}
         onMonthChange={setCurrentMonth}
         selectedDate={selectedDate}
         onSelect={setSelectedDate}
         markedDates={markedDates}
+        keyboardNavigation
       />
 
       <div className={styles.divider}>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
 import { animate, motion, useMotionValue, type PanInfo } from 'motion/react';
 import styles from './styles/MonthCalendar.module.css';
 import { isSameDay } from '../../../lib/date/isSameDay';
@@ -70,15 +70,21 @@ interface MonthCalendarProps {
   selectedDate: Date;
   onSelect: (date: Date) => void;
   markedDates?: Date[];
+  keyboardNavigation?: boolean;
 }
 
-function MonthCalendar({
+interface MonthCalendarHandle {
+  goToMonth: (delta: number) => Promise<void>;
+}
+
+const MonthCalendar = forwardRef<MonthCalendarHandle, MonthCalendarProps>(function MonthCalendar({
   month: currentMonth,
   onMonthChange,
   selectedDate,
   onSelect,
   markedDates = EMPTY_DATES,
-}: MonthCalendarProps) {
+  keyboardNavigation = false,
+}, ref) {
   const [width, setWidth] = useState(0);
 
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -114,6 +120,18 @@ function MonthCalendar({
     x.set(0);
     isAnimating.current = false;
   };
+
+  useEffect(() => {
+    if (!keyboardNavigation) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowLeft') goToMonth(-1);
+      if (event.key === 'ArrowRight') goToMonth(1);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  });
+
+  useImperativeHandle(ref, () => ({ goToMonth }));
 
   const handleDragEnd = (_: unknown, info: PanInfo) => {
     const { x: distance } = info.offset;
@@ -155,6 +173,6 @@ function MonthCalendar({
       </div>
     </div>
   );
-}
+});
 
-export { MonthCalendar };
+export { MonthCalendar, type MonthCalendarHandle };
