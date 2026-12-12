@@ -1,0 +1,89 @@
+@layer components {
+  .calendar {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    user-select: none;
+  }
+
+  .viewport {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .track {
+    position: relative;
+    left: -100%;
+    display: flex;
+    width: 300%;
+    touch-action: pan-y;
+    will-change: transform;
+  }
+
+  .pane {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 8px;
+    justify-items: center;
+    box-sizing: border-box;
+    width: 33.3333%;
+    flex-shrink: 0;
+    padding: 0 6px;
+  }
+
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    justify-items: center;
+  }
+
+  .weekday {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
+  .weekendHeader {
+    color: var(--color-weekend-header);
+  }
+
+  .day {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: none;
+    font-size: 14px;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .weekend {
+    color: var(--color-weekend);
+  }
+
+  .outside {
+    color: var(--color-text-muted);
+  }
+
+  .mark {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: var(--color-mark);
+  }
+
+  .active {
+    background-color: var(--color-accent);
+    color: var(--color-bg-primary);
+    font-weight: 700;
+  }
+}

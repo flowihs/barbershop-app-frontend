@@ -1,21 +1,16 @@
 import styles from './styles/SchedulePage.module.css';
-import { useNavigate } from 'react-router';
+import { useUserStore } from '../../entities/account';
+import { ClientSchedule } from '../../widgets/schedule-client/ClientSchedule';
+import { BarberSchedule } from '../../widgets/schedule-barber/BarberSchedule';
 
-function ShedulePage() {
-  const navigate = useNavigate();
+function SchedulePage() {
+  const role = useUserStore((state) => state.user?.role);
 
   return (
     <div className={styles.page}>
-      <h1 className={styles.title}>Booking</h1>
-      <p className={styles.description}>Select a service and time</p>
-      <button
-        className={styles.backButton}
-        onClick={() => navigate(-1)}
-      >
-        Go Back
-      </button>
+      {role === 'BARBER' ? <BarberSchedule /> : <ClientSchedule />}
     </div>
-  )
+  );
 }
 
-export default ShedulePage;
+export default SchedulePage;

@@ -1,0 +1,110 @@
+@layer components {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-bg-card);
+    border-radius: 12px;
+    background-color: var(--color-bg-primary);
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .name {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .status {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .done {
+    background-color: #3a4a33;
+    color: #8fc17a;
+  }
+
+  .inProgress {
+    background-color: #3d3523;
+    color: #f5c242;
+  }
+
+  .cancelled {
+    background-color: #432626;
+    color: #f0605f;
+  }
+
+  .service {
+    margin: 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-bg-card);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  .icon {
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .time {
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .dot {
+    color: var(--color-text-muted);
+  }
+
+  .duration {
+    color: var(--color-text-secondary);
+  }
+
+  .actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .write {
+    flex: 1;
+    padding: 10px auto;
+    border: 1px solid var(--color-accent);
+    border-radius: 10px;
+    background: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-accent);
+    cursor: pointer;
+  }
+
+  .remove {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 10px;
+    background-color: #5D1214;
+    font-size: 16px;
+    color: #e0444a;
+    cursor: pointer;
+  }
+}

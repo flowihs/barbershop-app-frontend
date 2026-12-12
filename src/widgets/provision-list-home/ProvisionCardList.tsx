@@ -38,7 +38,7 @@ function ProvisionCardList() {
         </div>
       </div>
       <ListScroll>
-        {provisions?.map((provision) => (
+        {Array.isArray(provisions) && provisions.map((provision) => (
           <ProvisionCard key={provision.id} provision={provision} />
         ))}
       </ListScroll>

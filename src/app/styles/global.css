@@ -10,7 +10,7 @@
   --color-bg-slot: #1E2124;
   --color-bg-card-2: #242424;
   --color-bg-card: #2f2f2f;
-  --color-accent: rgb(253, 207, 8);
+  --color-accent: #edc348;
   --color-accent-hover: #d9ad38;
   --color-border: #ffffff;
   --color-text-primary: #ffffff;
@@ -18,6 +18,9 @@
   --color-text-muted: #6b6b6b;
   --color-icon-primary: #ffffff;
   --color-icon-dark: #1a1a1a;
+  --color-weekend: #999999;
+  --color-weekend-header: #bf4d08;
+  --color-mark: #34c759;
   --color-like: oklch(63.7% 0.237 25.331);
   --color-link: oklch(62.3% 0.214 259.815);
   --line-height-xs: calc(16 / 12);

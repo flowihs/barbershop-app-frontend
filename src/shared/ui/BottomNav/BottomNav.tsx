@@ -14,7 +14,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     id: 1,
     path: '/',
-    label: 'Home',
+    label: 'Главная',
     icon: (
       <House />
     ),
@@ -22,7 +22,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     id: 2,
     path: '/schedule',
-    label: 'Schedule',
+    label: 'Записи',
     icon: (
       <Calendar />
     ),
@@ -30,7 +30,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     id: 3,
     path: '/profile',
-    label: 'Profile',
+    label: 'Профиль',
     icon: (
       <User />
     ),
