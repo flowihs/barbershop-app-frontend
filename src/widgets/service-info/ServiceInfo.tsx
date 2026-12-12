@@ -5,11 +5,23 @@ import { Like } from '../../entities/provision/ui/like/Like';
 import { useState } from 'react';
 import ListScroll from '@/shared/ui/ListScroll/ListScroll.tsx';
 
+const DESCRIPTION_MIN_LENGTH = 60;
+
 function ServiceInfo({ provision }: { provision: ProvisionRequest }) {
     const [activeIndex, setActiveIndex] = useState(0);
     const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
+
     const allImages = [provision.avatar, ...(provision.images || [])];
     const mainImage = allImages[activeIndex];
+
+    const isLongDescription = provision.description.length > DESCRIPTION_MIN_LENGTH;
+    const isCollapsible = isLongDescription && !isDescriptionExpanded;
+
+    const handleExpand = () => {
+        if (isLongDescription) {
+            setIsDescriptionExpanded(true);
+        }
+    };
 
     return (
         <div className={styles.content}>
@@ -21,21 +33,23 @@ function ServiceInfo({ provision }: { provision: ProvisionRequest }) {
                         className={styles.image}
                     />
                 </div>
-                <ListScroll gap={8}>
-                    {allImages.map((img, index) => (
-                        <img
-                            key={index}
-                            src={img}
-                            className={`${styles.imagesContainerItem} ${
-                                index === activeIndex
-                                    ? styles['imagesContainerItem--active']
-                                    : ''
-                            }`}
-                            onClick={() => setActiveIndex(index)}
-                            alt={'Потом вставлю'}
-                        />
-                    ))}
-                </ListScroll>
+                {allImages.length > 1 && (
+                    <ListScroll gap={8}>
+                        {allImages.map((img, index) => (
+                            <img
+                                key={index}
+                                src={img}
+                                className={`${styles.imagesContainerItem} ${
+                                    index === activeIndex
+                                        ? styles['imagesContainerItem--active']
+                                        : ''
+                                }`}
+                                onClick={() => setActiveIndex(index)}
+                                alt={'Потом вставлю'}
+                            />
+                        ))}
+                    </ListScroll>
+                )}
             </div>
 
             <div className={styles.heading}>
@@ -47,18 +61,15 @@ function ServiceInfo({ provision }: { provision: ProvisionRequest }) {
                 className={`${styles.descriptionContainer} ${
                     isDescriptionExpanded ? styles['descriptionContainer--expanded'] : ''
                 }`}
-                onClick={() => setIsDescriptionExpanded(() => true)}
+                onClick={handleExpand}
                 role="button"
                 tabIndex={0}
             >
                 <p className={styles.description}>{provision.description}</p>
 
-                {!isDescriptionExpanded && (
-                    <div className={styles.descriptionFade} />
-                )}
+                {isCollapsible && <div className={styles.descriptionFade} />}
 
-
-                {!isDescriptionExpanded && (
+                {isCollapsible && (
                     <span className={styles.descriptionToggle}>
                         Смотреть все
                     </span>
