@@ -3,8 +3,17 @@ import { api } from "../../../shared/api/apiClient";
 import type { Category, ProvisionResponse, CreateProvisionRequest } from "../model/types";
 import { mockApi, useApiMocks } from '@/shared/api/mockApi';
 
+export interface PageResponse<T> {
+    content: T[];
+}
+
 export const provisionService = {
-    getAll: () => useApiMocks ? Promise.resolve(mockApi.provisions()) : api.get<ProvisionResponse[]>('/api/provisions').then((res) => res.data),
+    getAll: () =>
+        useApiMocks
+            ? Promise.resolve(mockApi.provisions())
+            : api
+                .get<PageResponse<ProvisionResponse>>('/api/provisions')
+                .then((res) => res.data.content),
     getById: (id: number) => useApiMocks ? Promise.resolve(mockApi.provision(id)) : api.get<ProvisionResponse>(`/api/provisions/${id}`).then((res) => res.data),
     getTopProvisions: (profileId: number) => useApiMocks ? Promise.resolve(mockApi.topProvisions()) : api.get<ProvisionResponse[]>(`/api/provisions/top-five/${profileId}`).then((res) => res.data),
     like: (id: number) => useApiMocks ? Promise.resolve(mockApi.toggleLike(id)) : api.post(`/api/provisions/${id}/like`).then((res) => res.data),
