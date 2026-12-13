@@ -12,7 +12,7 @@ function SeeAll({route}: SeeAllProps) {
         className={styles.link}
         to={route}
       >
-        See All
+        Смотреть все
       </Link>
     </div>
   )

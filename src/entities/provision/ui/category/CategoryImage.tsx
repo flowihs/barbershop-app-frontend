@@ -14,16 +14,16 @@ export function CategoryImage({ category }: { category: Pick<Category, 'name' | 
   const image = category.image?.trim();
 
   return (
-    <span className={styles.frame}>
+      <span className={styles.frame} data-category-frame>
       {image && image !== failedImage ? (
-        <img
-          src={image}
-          alt=""
-          className={styles.image}
-          onError={() => setFailedImage(image)}
-        />
+          <img
+              src={image}
+              alt=""
+              className={styles.image}
+              onError={() => setFailedImage(image)}
+          />
       ) : (
-        renderFallbackIcon()
+          renderFallbackIcon()
       )}
     </span>
   );

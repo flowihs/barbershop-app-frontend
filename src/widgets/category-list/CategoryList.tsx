@@ -24,7 +24,7 @@ function CategoryList() {
   }
 
   return (
-    <section>
+    <section className={styles.categoryListContainer}>
       <div className={styles.header}>
         <p className={styles.title}>Категории</p>
       </div>

@@ -8,16 +8,23 @@
 
   .header {
     justify-content: space-between;
-    margin-block: 1rem;
-    padding-inline: .5rem;
     display: flex;
+  }
+
+  .categoryListContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
   }
 
   .title {
     color: var(--color-text-primary);
-    padding-bottom: .75rem;
-    font-size: 1.25rem;
     line-height: 1.4;
+    font-family: "Onest", sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    leading-trim: NONE;
+    letter-spacing: -0.5px;
   }
 }
 

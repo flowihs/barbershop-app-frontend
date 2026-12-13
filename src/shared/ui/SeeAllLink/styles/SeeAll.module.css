@@ -2,15 +2,17 @@
   .container {
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1.25rem;
-    padding-left: 1rem;
     display: flex;
+    height: 100%;
   }
 
   .link {
     color: var(--color-accent);
-    font-size: .875rem;
-    font-weight: 500;
-    line-height: var(--line-height-sm);
+    font-family: "Onest", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    leading-trim: NONE;
+    line-height: 100%;
+    text-align: center;
   }
 }

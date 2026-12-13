@@ -31,8 +31,18 @@
   }
 
   .label:is(:where(.input):checked ~ *) {
-    color: var(--color-accent);
+    color: white;
     font-weight: 600;
+  }
+
+  .input:checked ~ [data-category-frame] {
+    color: rgb(23, 26, 28);
+    background-color: #EDC348;
+  }
+
+  .input:checked ~ [data-category-frame] svg {
+    stroke: currentColor;
+    fill: none;
   }
 }
 

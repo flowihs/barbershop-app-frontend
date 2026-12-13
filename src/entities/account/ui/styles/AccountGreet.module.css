@@ -1,15 +1,33 @@
 @layer components {
   .greeting {
-    align-items: center;
-    gap: 1rem;
+    gap: 14px;
     display: flex;
+    align-items: center;
   }
 
-  .text {
-    margin-inline: 3.25rem;
-    font-size: 1.125rem;
-    font-weight: 700;
+  .textContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: flex-start;
+  }
+
+  .title {
+    font-family: "Onest", sans-serif;
+    font-size: 23px;
+    font-weight: 500;
     line-height: var(--line-height-lg);
+    height: auto;
+    text-align: start;
+  }
+
+  .subtitle {
+    font-family: "Onest", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    leading-trim: NONE;
+    line-height: 100%;
+    color: #A6ABA8;
   }
 
   .accent {

@@ -44,6 +44,7 @@ function Layout() {
             </>
           ) : (
             <>
+
               <button
                 type="button"
                 onClick={handleBack}
@@ -55,11 +56,13 @@ function Layout() {
               <h1 className={styles.title}>
                 {currentTitle}
               </h1>
+
+
             </>
           )}
         </div>
 
-        {isMainPage && (
+
           <div className={styles.actions}>
             <button
               type="button"
@@ -78,7 +81,7 @@ function Layout() {
               <Settings className={styles.actionIcon} />
             </button>
           </div>
-        )}
+
       </header>
 
       <main className={styles.main}>

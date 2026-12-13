@@ -51,7 +51,9 @@ function BottomNav() {
               to={item.path}
               className={`${styles.link} ${isActive ? styles.active : styles.inactive}`}
             >
-              {item.icon}
+              <div className={`${isActive ? styles.activeIcon : styles.fds}`}>
+                {item.icon}
+              </div>
               <span className={styles.label}>{item.label}</span>
             </Link>
           )

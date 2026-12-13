@@ -15,9 +15,14 @@ function AccountGreet() {
 				<div>
 					<Avatar photo={account.photoUrl} alt={account.firstName} />
 				</div>
-				<span className={styles.text}>
-					<span className={styles.accent}>Hey,</span> {account.firstName} 👋
-				</span>
+				<div className={styles.textContainer}>
+					<p className={styles.title}>
+						<span className={styles.accent}>Hey,</span> {account.firstName} 👋
+					</p>
+
+					<p className={styles.subtitle}>Время для твоего стиля</p>
+				</div>
+
 			</div>
 		)
 }
