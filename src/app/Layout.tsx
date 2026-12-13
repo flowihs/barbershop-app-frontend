@@ -1,54 +1,97 @@
-import { Outlet, useLocation, Link } from 'react-router-dom';
+import styles from './styles/Layout.module.css';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Bell, Settings } from 'lucide-react';
 import BottomNav from '../shared/ui/BottomNav/BottomNav';
 import Logo from '../shared/ui/Logo/Logo';
+import { SocialLinksModal } from '../features/social-links';
 
 const pageTitles: Record<string, string> = {
   '/': '',
-  '/schedule': 'Schedule',
-  '/profile': 'Profile',
+  '/schedule': 'Записи',
+  '/profile': 'Профиль',
+  '/notifications': 'Уведомления',
+  '/settings': 'Настройки',
+  '/barber-services': 'Услуги',
+  '/barber-services/create': 'Создать услугу',
 }
+
+const mainPaths = ['/', '/schedule', '/profile'];
 
 function Layout() {
   const location = useLocation();
+  const navigate = useNavigate();
+
   const currentTitle = pageTitles[location.pathname];
-  const isHomePage = location.pathname === '/';
+  const isMainPage = mainPaths.includes(location.pathname);
+
+  const handleBack = () => {
+    const hasHistory = (window.history.state?.idx ?? 0) > 0;
+    if (hasHistory) {
+      navigate(-1);
+    } else {
+      navigate('/');
+    }
+  };
 
   return (
-		<div className='flex flex-col min-h-screen pb-16 max-w-[430px] mx-auto w-full bg-bg-primary'>
-			<header className='px-4 pt-4 pb-2 flex justify-between items-center  border-b border-[#33383D]'>
-				<div className='flex items-center gap-3'>
-					{!isHomePage && (
-						<Link to='/' className='text-text-primary'>
-							<ArrowLeft size={24} />
-						</Link>
-					)}
-					{isHomePage ? (
-						<Logo />
-					) : (
-						<h1 className='text-xl font-semibold text-text-primary'>
-							{currentTitle}
-						</h1>
-					)}
-				</div>
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <div className={styles.brand}>
+          {isMainPage ? (
+            <>
+              <Logo />
+              <span className={styles.appName}>Trimly</span>
+            </>
+          ) : (
+            <>
 
-				<div className='flex items-center gap-5'>
-					<button className='text-text-secondary'>
-						<Bell />
-					</button>
-					<button className='text-text-secondary'>
-						<Settings />
-					</button>
-				</div>
-			</header>
+              <button
+                type="button"
+                onClick={handleBack}
+                aria-label="Go back"
+                className={styles.backLink}
+              >
+                <ArrowLeft size={24} />
+              </button>
+              <h1 className={styles.title}>
+                {currentTitle}
+              </h1>
 
-			<main className='flex-1'>
-				<Outlet />
-			</main>
 
-			<BottomNav />
-		</div>
-	)
+            </>
+          )}
+        </div>
+
+
+          <div className={styles.actions}>
+            <button
+              type="button"
+              className={styles.actionButton}
+              onClick={() => navigate('/notifications')}
+              aria-label="Notifications"
+            >
+              <Bell className={styles.actionIcon} />
+            </button>
+            <button
+              type="button"
+              className={styles.actionButton}
+              onClick={() => navigate('/settings')}
+              aria-label="Settings"
+            >
+              <Settings className={styles.actionIcon} />
+            </button>
+          </div>
+
+      </header>
+
+      <main className={styles.main}>
+        <Outlet />
+      </main>
+
+      <BottomNav />
+      <SocialLinksModal />
+    </div>
+  )
 }
 
 export default Layout

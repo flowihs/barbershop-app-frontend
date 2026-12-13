@@ -1,0 +1,76 @@
+@layer components {
+  .page {
+    background-color: var(--color-bg-primary);
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--width-app);
+    min-height: var(--app-viewport-height);
+    margin-inline: auto;
+    padding-bottom: 4rem;
+    display: flex;
+    position: relative;
+  }
+
+  .header {
+    position: sticky !important;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    padding-inline: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    display: flex;
+    background-color: var(--color-bg-primary);
+    height: 76px !important;
+  }
+
+  .brand {
+    align-items: center;
+    gap: .75rem;
+    display: flex;
+  }
+
+  .appName {
+    color: var(--color-text-primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .backLink {
+    color: var(--color-text-primary);
+    cursor: pointer;
+    padding: 0.5rem;
+    margin: -0.5rem;
+  }
+
+  .title {
+    color: var(--color-text-primary);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .actions {
+    align-items: center;
+    gap: 1.25rem;
+    display: flex;
+  }
+
+  .actionButton {
+    color: #F4F4EE;
+    cursor: pointer;
+    padding: 0.5rem;
+    margin: -0.5rem;
+  }
+
+  .actionIcon {
+    cursor: pointer;
+  }
+
+  .main {
+    flex: 1;
+  }
+}

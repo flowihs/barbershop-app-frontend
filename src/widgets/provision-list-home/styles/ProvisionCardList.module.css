@@ -1,0 +1,36 @@
+@layer components {
+  .loading {
+    color: var(--color-text-secondary);
+    padding: 1rem;
+    font-size: .875rem;
+    line-height: var(--line-height-sm);
+  }
+
+  .container {
+    margin: 0;
+  }
+
+  .section {
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .header {
+    justify-content: space-between;
+    display: flex;
+    height: auto;
+  }
+
+  .title {
+    color: var(--color-text-primary);
+    line-height: 1.4;
+    font-family: "Onest", sans-serif;
+    font-weight: 600;
+    font-size: 20px;
+    leading-trim: NONE;
+    letter-spacing: -0.5px;
+  }
+
+}
